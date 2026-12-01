@@ -13,11 +13,11 @@ lang: ''
 
 我这个华南赛区二号赛场8:30开赛恨不得12点网络才恢复，开局及落后，一道题也没写出来，这是赛后写的
 
-![image-20250323223414379](https://gu-blog-img.gmoe.cc/20250323223414436.png)
+![image-20250323223414379](/blog-img/20250323223414436.png)
 
 # 题目分析
 
-拿到压缩包有三个文件，里面有一个加密的`workspace.zip`压缩包![image-20250323223828079](https://gu-blog-img.gmoe.cc/20250323223828133.png)
+拿到压缩包有三个文件，里面有一个加密的`workspace.zip`压缩包![image-20250323223828079](/blog-img/20250323223828133.png)
 
 这时候打开加密压缩包发现 `公告.txt` 和给的题目压缩包内的`公告.txt`是一个文件
 
@@ -49,7 +49,7 @@ ZIP 文件里的内容可以用一种叫 ZipCrypto 的加密方式保护，靠�
 Keys: ffe9e9e9 d65f814a f3c468c9
 ```
 
-![image-20250323230333459](https://gu-blog-img.gmoe.cc/20250323230333511.png)
+![image-20250323230333459](/blog-img/20250323230333511.png)
 
 ## 2.通过指令生成一个新的压缩包
 
@@ -65,7 +65,7 @@ bkcrack -C  workspace.zip -k ffe9e9e9 d65f814a f3c468c9 -U workspace_new.zip gug
 
 压缩包内有一个`password.pt`文件和一个`flag`文件夹下有一堆.bmp图片文件
 
-![image-20250323230854481](https://gu-blog-img.gmoe.cc/20250323230854538.png)
+![image-20250323230854481](/blog-img/20250323230854538.png)
 
 结合公告内容
 
@@ -92,7 +92,7 @@ bkcrack -C  workspace.zip -k ffe9e9e9 d65f814a f3c468c9 -U workspace_new.zip gug
 
 通过[Netron](https://netron.app/)工具读取这个.pt模型文件内容发现模型为这样的
 
-![image-20250323231320393](https://gu-blog-img.gmoe.cc/20250323231320441.png)
+![image-20250323231320393](/blog-img/20250323231320441.png)
 
 刚好和公告是对的上的
 
@@ -314,7 +314,7 @@ if __name__ == "__main__":
 
 运行结果如下
 
-![image-20250323232511230](https://gu-blog-img.gmoe.cc/20250323232511313.png)
+![image-20250323232511230](/blog-img/20250323232511313.png)
 
 ## 总结
 
