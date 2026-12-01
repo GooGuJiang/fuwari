@@ -13,11 +13,11 @@ lang: ''
 
 这题7个小时都没弄出来太可惜了，真的很简单，主要对Wireshark软件不熟悉，唉~
 
-![image-20250323235245637](https://gu-blog-img.gmoe.cc/20250323235245688.png)
+![image-20250323235245637](/blog-img/20250323235245688.png)
 
 # 题目分析
 
-拿到数据包往下翻发现SIP数据包通过流追踪发现是 Bob 给 Alice发的5G消息![image-20250323235951717](https://gu-blog-img.gmoe.cc/20250323235951855.png)
+拿到数据包往下翻发现SIP数据包通过流追踪发现是 Bob 给 Alice发的5G消息![image-20250323235951717](/blog-img/20250323235951855.png)
 
 这第一条消息是
 
@@ -44,7 +44,7 @@ EXPORTER_SECRET 9745a631db0b9b715f18a55220e17c88fdf3389c0ee899cfcc45faa8696462c1
 
 ### 1.打开分析数据包
 
-![image-20250324001051851](https://gu-blog-img.gmoe.cc/20250324001052024.png)
+![image-20250324001051851](/blog-img/20250324001052024.png)
 
 Bob在这个时候给Alice发送消息
 
@@ -52,35 +52,35 @@ Bob在这个时候给Alice发送消息
 
 跟踪该流即可拿到Bob给Alice发送的sslkeylog文件，然后复制保存成txt文件
 
-![image-20250324001544294](https://gu-blog-img.gmoe.cc/20250324001544362.png)
+![image-20250324001544294](/blog-img/20250324001544362.png)
 
 ### 3.Wireshark解密TLS流量
 
 打开Wireshark的首选项
 
-![image-20250324001819724](https://gu-blog-img.gmoe.cc/20250324001819820.png)
+![image-20250324001819724](/blog-img/20250324001819820.png)
 
 展开`Protocols`选项找到`TLS`设置
 
-![image-20250324001907297](https://gu-blog-img.gmoe.cc/20250324001907359.png)
+![image-20250324001907297](/blog-img/20250324001907359.png)
 
 设置`SSLKeyLog`文件
 
-![image-20250324002756976](https://gu-blog-img.gmoe.cc/20250324002757077.png)
+![image-20250324002756976](/blog-img/20250324002757077.png)
 
 ### 4.筛选TLS流量
 
 在这里就能看到多出来两个HTTP数据包，一个是一张图片
 
-![image-20250324002920517](https://gu-blog-img.gmoe.cc/20250324002920595.png)
+![image-20250324002920517](/blog-img/20250324002920595.png)
 
 ### 5.导出HTTP（PNG）这个数据包内传输的内容
 
 展开`Portable...`导出分组字节流为图片即可获得flag
 
-![image-20250324003308986](https://gu-blog-img.gmoe.cc/20250324003309068.png)
+![image-20250324003308986](/blog-img/20250324003309068.png)
 
 # 获得的FLAG
 
-![image-20250324003413161](https://gu-blog-img.gmoe.cc/20250324003413209.png)
+![image-20250324003413161](/blog-img/20250324003413209.png)
 
